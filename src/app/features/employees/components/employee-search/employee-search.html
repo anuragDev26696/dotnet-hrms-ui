@@ -1,0 +1,12 @@
+<div class="row g-2">
+  <div class="col-12 col-sm-7">
+    <mat-form-field class="w-100" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Search Employee by ID</mat-label>
+      <input #employeeId id="employeeId" type="text" matInput placeholder="Enter employee ID" (keyup.enter)="onSearch(employeeId.value)"/>
+    </mat-form-field>
+  </div>
+  <span class="col-auto d-flex gap-2">
+    <button type="button" mat-raised-button (click)="onSearch(employeeId.value)">Search</button>
+    <button type="button" mat-stroked-button (click)="onClear(); employeeId.value = '';">Clear</button>
+  </span>
+</div>
