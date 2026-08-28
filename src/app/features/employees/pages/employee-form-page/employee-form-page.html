@@ -1,0 +1,95 @@
+<div class="container-fluid py-4">
+  <h1 class="h3 mb-1">{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+  <p class="text-body-secondary mb-4">{{isEditMode ? 'Update employee information' : 'Add a new employee'}}</p>
+
+  <div class="card border-0 shadow-sm">
+    @if (formError()) {
+        <p class="alert alert-danger m-4" role="alert">{{ formError() }}</p>
+    }
+    @if (employeeLoading()) {
+        <div class="d-flex justify-content-center py-5">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    } @else if (employeeError()) {
+        <div class="alert alert-danger" role="alert">
+            {{ employeeError() }}
+        </div>
+    } @else {
+        <form class="card-body" [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+          <div class="row gx-3 gy-2">
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" maxlength="100"/>
+                <mat-error>{{ctrl('name')?.hasError('maxlength') ? 'Name cannot exceed 100 characters.' : 'Name is required.'}}</mat-error>
+                <mat-hint align="end">{{employeeForm.controls.name.value.length}}/100</mat-hint>
+              </mat-form-field>
+            </div>
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" formControlName="email" maxlength="150" />
+                <mat-error>
+                    {{ctrl('email')?.hasError('maxlength') ? 'Email cannot exceed 150 characters.' : ctrl('email')?.hasError('email') ? 'Please enter a valid email address.' : 'Email is required.'}}
+                </mat-error>
+    
+                <mat-hint align="end">{{ctrl('email')?.value.length}}/150</mat-hint>
+              </mat-form-field>
+            </div>
+    
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Mobile</mat-label>
+                <input matInput type="tel" inputmode="numeric" maxlength="10" formControlName="mobile" />
+                <mat-error>
+                {{ctrl('mobile')?.hasError('pattern') ? 'Mobile number must contain exactly 10 digits.' : ctrl('mobile')?.hasError('required') ? 'Mobile number is required.'  : ''}}
+                </mat-error>
+              </mat-form-field>
+            </div>
+    
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Country</mat-label>
+                <mat-select formControlName="countryId">
+                    @for(country of countries(); track country.id){
+                        <mat-option [value]="country.id">{{country.country}}</mat-option>
+                    } @empty {
+                        <mat-option disabled>{{countriesLoading() ? 'Loading countries...' : 'No countries available'}}</mat-option>
+                    }
+                </mat-select>
+                <mat-error>{{ctrl('countryId')?.hasError('required') ? 'Country is required.' : ''}}</mat-error>
+              </mat-form-field>
+              @if (countriesError()) {
+                <p class="alert alert-danger mb-0" role="alert">Unable to load countries. Please try again.</p>
+              }
+            </div>
+    
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>State</mat-label>
+                <input matInput formControlName="state" maxlength="100"/>
+                <mat-error>{{ctrl('state')?.hasError('maxlength') ? 'State cannot exceed 100 characters.' : ctrl('state')?.hasError('required') ? 'State is required.' : ''}}</mat-error>
+                <mat-hint align="end">{{ ctrl('state')?.value.length }}/100</mat-hint>
+            </mat-form-field>
+            </div>
+    
+            <div class="col-12 col-sm-6">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>District</mat-label>
+                <input matInput formControlName="district" maxlength="100"/>
+                <mat-error>{{ctrl('district')?.hasError('maxlength') ? 'District cannot exceed 100 characters.' : 'District is required.'}}</mat-error>
+                <mat-hint align="end">{{ctrl('district')?.value.length}}/100</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
+    
+          <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+            <button mat-stroked-button color="warn" type="button" (click)="onCancel()">Cancel</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="employeeForm.invalid || !employeeForm.dirty || isRequested()">
+            {{ isRequested() ? 'Saving...' : isEditMode ? 'Update Employee' : 'Save Employee' }}
+            </button>
+          </div>
+        </form>
+    }
+  </div>
+</div>
